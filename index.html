@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIPERPUS - Beranda</title>
+    <link rel="icon" type="image/png" href="logoperpusweb.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="notifikasi"></div>
+
+    <header class="navbar py-0 overflow-hidden">
+      <div class="container-khusus navbar-inner h-full flex items-center justify-between">
+        <a href="index.html" class="logo flex items-center gap-3 h-full py-0">
+          <div class="h-[48px] w-[55px] flex items-center justify-center overflow-hidden bg-white rounded-sm shadow-inner">
+            <img
+              src="logoperpusweb.png"
+              alt="Logo SIPERPUS"
+              class="h-full w-full object-cover scale-125"
+              onerror="this.onerror=null;this.src='https://placehold.co/100x100/2563eb/ffffff?text=S'"
+            />
+          </div>
+          <span class="font-bold text-white tracking-wide">SIPERPUS</span>
+        </a>
+
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="index.html" class="active">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Buku</a></li>
+            <li><a href="layanan.html" data-reset-edit>Ajukan Layanan</a></li>
+            <li><a href="riwayat.html">Riwayat</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-khusus content-wrapper min-h-screen pb-12">
+      <div class="animate-fade-in-up">
+        <header class="mb-8">
+          <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">Dashboard</h1>
+          <p class="text-slate-500 mt-1">Selamat datang di Sistem Informasi Perpustakaan</p>
+        </header>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+            <small class="text-slate-500 font-semibold mb-2">Total Peminjaman</small>
+            <h2 id="stat-total" class="text-3xl font-black text-slate-800 mb-3">0</h2>
+            <span class="text-xs font-bold text-blue-700 bg-blue-100 px-2 py-1 rounded w-max">Semua Data</span>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+            <small class="text-slate-500 font-semibold mb-2">Sedang Dipinjam</small>
+            <h2 id="stat-aktif" class="text-3xl font-black text-slate-800 mb-3">0</h2>
+            <span class="text-xs font-bold text-amber-700 bg-amber-100 px-2 py-1 rounded w-max">Status Aktif</span>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+            <small class="text-slate-500 font-semibold mb-2">Selesai Dipinjam</small>
+            <h2 id="stat-selesai" class="text-3xl font-black text-slate-800 mb-3">0</h2>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded w-max">Dikembalikan</span>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col">
+            <small class="text-slate-500 font-semibold mb-2">Terlambat</small>
+            <h2 id="stat-terlambat" class="text-3xl font-black text-slate-800 mb-3">0</h2>
+            <span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-1 rounded w-max">Perlu tindakan</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50/50">
+            <h3 class="font-bold text-slate-800 text-lg m-0">Peminjaman Terbaru</h3>
+            <a href="layanan.html" data-reset-edit class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition shadow-sm">
+              + Tambah Peminjaman
+            </a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[780px]">
+              <thead>
+                <tr class="bg-blue-50 text-slate-600 text-xs uppercase tracking-wider border-b border-blue-100">
+                  <th class="p-4 font-bold">ID Transaksi</th>
+                  <th class="p-4 font-bold">NIM</th>
+                  <th class="p-4 font-bold">Nama Mahasiswa</th>
+                  <th class="p-4 font-bold">Judul Buku</th>
+                  <th class="p-4 font-bold">Tanggal Kembali</th>
+                  <th class="p-4 font-bold text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="isi-tabel-terbaru"></tbody>
+            </table>
+          </div>
+          <div id="tautan-semua" class="p-4 bg-slate-50 border-t border-slate-200 text-center" hidden>
+            <a href="riwayat.html" class="text-blue-600 hover:text-blue-800 font-bold text-sm hover:underline transition">
+              Lihat semua riwayat peminjaman &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container-khusus footer-inner">
+        <div>
+          <strong>SIPERPUS</strong>
+          <p>Platform digital untuk manajemen perpustakaan dan peminjaman buku mahasiswa.</p>
+        </div>
+        <div class="footer-nav">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html" class="hover:text-blue-400">Beranda</a></li>
+            <li><a href="katalog.html" class="hover:text-blue-400">Katalog Buku</a></li>
+            <li><a href="layanan.html" class="hover:text-blue-400">Ajukan Layanan</a></li>
+            <li><a href="riwayat.html" class="hover:text-blue-400">Riwayat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container-khusus">
+          <p>&copy; 2026 SIPERPUS - Dibuat untuk Ujian Akhir Semester Pemrograman Web</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

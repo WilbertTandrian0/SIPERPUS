@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIPERPUS - Ajukan Layanan</title>
+    <link rel="icon" type="image/png" href="logoperpusweb.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Notifikasi (diisi oleh js/common.js) -->
+    <div id="notifikasi"></div>
+
+    <!-- Navbar -->
+    <header class="navbar py-0 overflow-hidden">
+      <div class="container-khusus navbar-inner h-full flex items-center justify-between">
+        <a href="index.html" class="logo flex items-center gap-3 h-full py-0">
+          <div class="h-[48px] w-[55px] flex items-center justify-center overflow-hidden bg-white rounded-sm shadow-inner">
+            <img
+              src="logoperpusweb.png"
+              alt="Logo SIPERPUS"
+              class="h-full w-full object-cover scale-125"
+              onerror="this.onerror=null;this.src='https://placehold.co/100x100/2563eb/ffffff?text=S'"
+            />
+          </div>
+          <span class="font-bold text-white tracking-wide">SIPERPUS</span>
+        </a>
+
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Buku</a></li>
+            <li><a href="layanan.html" data-reset-edit class="active">Ajukan Layanan</a></li>
+            <li><a href="riwayat.html">Riwayat</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Konten: Ajukan Layanan -->
+    <main class="container-khusus content-wrapper min-h-screen pb-12">
+      <section class="form-section animate-fade-in-up">
+        <h1 id="judul-halaman" class="section-title">Form Peminjaman Buku</h1>
+
+        <form id="form-layanan" class="max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <fieldset class="mb-0 h-full">
+              <legend>Data Peminjam</legend>
+              <div class="form-group">
+                <label>Nama Lengkap <span class="text-rose-500">*</span></label>
+                <input type="text" data-field="nama" placeholder="Masukkan nama lengkap" class="form-control" />
+                <p class="pesan-error text-rose-500 text-xs mt-1.5 font-medium" data-error="nama" hidden></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                <div class="form-group mb-0">
+                  <label>NIM <span class="text-rose-500">*</span></label>
+                  <input type="text" data-field="nim" placeholder="Contoh: 123456789" maxlength="9" class="form-control" />
+                  <div id="hitung-nim" class="text-slate-400 text-xs mt-1 mb-1">0/9 digit</div>
+                  <p class="pesan-error text-rose-500 text-xs font-medium" data-error="nim" hidden></p>
+                </div>
+
+                <div class="form-group mb-0">
+                  <label>Email <span class="text-rose-500">*</span></label>
+                  <input type="email" data-field="email" placeholder="email@mahasiswa" class="form-control" />
+                  <p class="pesan-error text-rose-500 text-xs mt-1.5 font-medium" data-error="email" hidden></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="mb-0 h-full flex flex-col">
+              <legend>Detail Peminjaman</legend>
+              <div class="form-group">
+                <label>Pilih Buku <span class="text-rose-500">*</span></label>
+                <select data-field="judulBuku" class="form-control"></select>
+                <p class="pesan-error text-rose-500 text-xs mt-1.5 font-medium" data-error="judulBuku" hidden></p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                <div class="form-group mb-0">
+                  <label>Tanggal Peminjaman <span class="text-rose-500">*</span></label>
+                  <input type="date" data-field="tglPinjam" class="form-control" />
+                  <p class="pesan-error text-rose-500 text-xs mt-1.5 font-medium" data-error="tglPinjam" hidden></p>
+                </div>
+
+                <div class="form-group mb-0">
+                  <label>Tanggal Kembali <span class="text-rose-500">*</span></label>
+                  <input type="date" id="tgl-kembali" data-field="tglKembali" class="form-control" />
+                  <p class="pesan-error text-rose-500 text-xs mt-1.5 font-medium" data-error="tglKembali" hidden></p>
+                </div>
+              </div>
+
+              <div class="form-group mt-4 flex-1 flex flex-col">
+                <label>Catatan (opsional)</label>
+                <textarea data-field="catatan" placeholder="Tuliskan catatan atau alasan peminjaman..." class="form-control flex-1 resize-none"></textarea>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="flex gap-4 mt-8 md:max-w-md md:mx-auto">
+            <button type="button" id="tombol-reset" class="btn btn-outline flex-1 text-center">Reset Formulir</button>
+            <button type="submit" id="tombol-kirim" class="btn btn-primary flex-1 text-center">Kirim Permohonan</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container-khusus footer-inner">
+        <div>
+          <strong>SIPERPUS</strong>
+          <p>Platform digital untuk manajemen perpustakaan dan peminjaman buku mahasiswa.</p>
+        </div>
+        <div class="footer-nav">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html" class="hover:text-blue-400">Beranda</a></li>
+            <li><a href="katalog.html" class="hover:text-blue-400">Katalog Buku</a></li>
+            <li><a href="layanan.html" class="hover:text-blue-400">Ajukan Layanan</a></li>
+            <li><a href="riwayat.html" class="hover:text-blue-400">Riwayat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container-khusus">
+          <p>&copy; 2026 SIPERPUS - Dibuat untuk Ujian Akhir Semester Pemrograman Web</p>
+        </div>
+      </div>
+    </footer>
+    
+    <script src="js/script.js"></script>
+  </body>
+</html>

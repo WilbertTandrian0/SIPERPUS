@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIPERPUS - Riwayat</title>
+    <link rel="icon" type="image/png" href="logoperpusweb.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="notifikasi"></div>
+
+    <header class="navbar py-0 overflow-hidden">
+      <div class="container-khusus navbar-inner h-full flex items-center justify-between">
+        <a href="index.html" class="logo flex items-center gap-3 h-full py-0">
+          <div class="h-[48px] w-[55px] flex items-center justify-center overflow-hidden bg-white rounded-sm shadow-inner">
+            <img
+              src="logoperpusweb.png"
+              alt="Logo SIPERPUS"
+              class="h-full w-full object-cover scale-125"
+              onerror="this.onerror=null;this.src='https://placehold.co/100x100/2563eb/ffffff?text=S'"
+            />
+          </div>
+          <span class="font-bold text-white tracking-wide">SIPERPUS</span>
+        </a>
+
+        <nav>
+          <ul class="nav-menu">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="katalog.html">Katalog Buku</a></li>
+            <li><a href="layanan.html" data-reset-edit>Ajukan Layanan</a></li>
+            <li><a href="riwayat.html" class="active">Riwayat</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container-khusus content-wrapper min-h-screen pb-12">
+      <section class="section animate-fade-in-up">
+        <h1 class="section-title">Riwayat Aktivitas</h1>
+        <p class="section-desc text-center">Pantau semua aktivitas peminjaman dan pengajuan layanan Mahasiswa</p>
+
+        <div class="table-container mt-8 shadow-sm overflow-x-auto">
+          <table class="custom-table w-full min-w-[980px]">
+            <thead>
+              <tr>
+                <th>ID Transaksi</th>
+                <th>Peminjam</th>
+                <th>Buku &amp; Catatan</th>
+                <th class="text-center">Tanggal</th>
+                <th class="text-center">Status</th>
+                <th class="text-center">Penyelesaian</th>
+                <th class="text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="isi-tabel-riwayat"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container-khusus footer-inner">
+        <div>
+          <strong>SIPERPUS</strong>
+          <p>Platform digital untuk manajemen perpustakaan dan peminjaman buku mahasiswa.</p>
+        </div>
+        <div class="footer-nav">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="index.html" class="hover:text-blue-400">Beranda</a></li>
+            <li><a href="katalog.html" class="hover:text-blue-400">Katalog Buku</a></li>
+            <li><a href="layanan.html" class="hover:text-blue-400">Ajukan Layanan</a></li>
+            <li><a href="riwayat.html" class="hover:text-blue-400">Riwayat</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="container-khusus">
+          <p>&copy; 2026 SIPERPUS - Dibuat untuk Ujian Akhir Semester Pemrograman Web</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
